@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+httpx
+beautifulsoup4
+feedparser
+apscheduler
+pandas
+openpyxl
+pypdf
+python-multipart
+tzdata

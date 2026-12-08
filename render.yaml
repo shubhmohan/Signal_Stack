@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: signal-stack
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - {key: LLM_BASE_URL, value: "https://api.groq.com/openai/v1"}
+      - {key: LLM_MODEL, value: "openai/gpt-oss-120b"}
+      - {key: LLM_FAST_MODEL, value: "llama-3.1-8b-instant"}
+      - {key: SEED_DB, value: "demo_data/signalstack_demo.db"}
+      - {key: LLM_API_KEY, sync: false}     # paste in the Render dashboard
+      - {key: APP_PASSWORD, sync: false}    # protects your public URL / Groq quota
