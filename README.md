@@ -397,7 +397,7 @@ The code is MIT licensed (see [`LICENSE`](LICENSE)).
 
 <div align="center">
 
-**Built by Shubh Mohan(https://github.com/shubhmohan)**
+**Built by [Shubh Mohan](https://github.com/shubhmohan)**
 
 ⭐ **If this project helped you, consider giving it a star!** ⭐
 
