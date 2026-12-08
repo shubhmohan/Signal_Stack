@@ -1,5 +1,5 @@
 # Signal Stack — Technical Documentation
-**EDXSO AI Engineer Intern · Assignment 1** · Author: [Your Name]
+**EDXSO AI Engineer Intern · Assignment 1** · Author: Shubh Mohan
 
 ## 1. Goal and approach
 Signal Stack turns a company name and URL into a continuously monitored intelligence system that ends in a Monday Morning Brief. The design rule behind every component: **the AI may interpret evidence, but evidence itself is always collected by code, stored with a link, and shown separately from interpretation.** Nothing in the brief can reference a source that is not in the database.
