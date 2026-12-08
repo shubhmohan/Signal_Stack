@@ -300,7 +300,6 @@ Interactive docs at `/docs` while the server runs. All paths are under `/api`.
 
 ## 📊 Results & Evidence
 
-> Fill this table from your own runs before submitting. Numbers must match what the app shows (Overview page + Source Manager).
 
 | Requirement | Target | Achieved |
 | --- | --- | --- |
@@ -326,19 +325,6 @@ The app is one container (API + UI) with a SQLite file and an in-process schedul
 | **Render free web service** | free | **no** (ephemeral disk) | only while awake | Sleeps after 15 idle minutes and wakes in about a minute. Use `SEED_DB` to restore demo data, and an uptime pinger to keep it awake. |
 | **Always-on VM / paid host** | varies | yes | yes | Right choice for real use. Same Dockerfile. |
 
-<details>
-<summary><b>Deploy on Render (free) 👇</b></summary>
-
-1. Finish your demos locally, then copy `signalstack.db` to `demo_data/signalstack_demo.db` and commit it. It holds only collected public data, never your API key.
-2. Push the repo to GitHub.
-3. In Render: **New → Blueprint**, pick the repo (it reads `render.yaml`).
-4. In the dashboard set `LLM_API_KEY` (your Groq key) and `APP_PASSWORD` (protects your Groq quota from strangers).
-5. Open the URL (username: anything, password: `APP_PASSWORD`).
-6. Optional: point a free uptime pinger (UptimeRobot, cron-job.org) at `/api/health` every 10 minutes so the scheduler keeps running.
-
-Free-tier consequences, stated honestly: data created after deploy is lost when the service sleeps or restarts; the restored snapshot is what visitors see. The first request after sleep takes about a minute.
-
-</details>
 
 <details>
 <summary><b>Docker 👇</b></summary>
@@ -364,7 +350,7 @@ docker run -p 10000:10000 --env-file .env -v signal-data:/data -e DB_PATH=/data/
 
 ---
 
-## 🔭 Known Limitations & Roadmap
+## 🔭 Known Limitations 
 
 **Limitations**
 
@@ -375,13 +361,6 @@ docker run -p 10000:10000 --env-file .env -v signal-data:/data -e DB_PATH=/data/
 - The feed does not yet filter by impact or relevance separately, the Source Manager does not list duplicate groups, and the brief has Markdown/print export but no email sending.
 - Customer-language clustering and sentiment trends are not implemented yet.
 
-**Roadmap**
-
-- [ ] Persistent hosted database (Postgres) and an external scheduler
-- [ ] Customer-theme clustering and sentiment over time
-- [ ] Email delivery of the brief
-- [ ] Second-source corroboration to raise or lower *verified* status by rule
-- [ ] Impact/relevance feed filters and a duplicate-source view
 
 ---
 
