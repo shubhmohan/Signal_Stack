@@ -314,18 +314,11 @@ Interactive docs at `/docs` while the server runs. All paths are under `/api`.
 
 ---
 
-## 🚀 Deployment
 
-# ⚡ Live Deployed link: 
+## ⚡ Live Deployed link: 
 https://signal-stack-t3u6.onrender.com
 
-The app is one container (API + UI) with a SQLite file and an in-process scheduler. That makes **where it runs** matter:
-
-| Option | Cost | Data kept? | Scheduler runs? | Notes |
-| --- | --- | --- | --- | --- |
-| **Your machine + free tunnel** | free | yes | while the PC is on | Best for the demo recording. Build the UI, run `uvicorn`, then `cloudflared tunnel --url http://localhost:8000` for a public link. |
-| **Render free web service** | free | **no** (ephemeral disk) | only while awake | Sleeps after 15 idle minutes and wakes in about a minute. Use `SEED_DB` to restore demo data, and an uptime pinger to keep it awake. |
-| **Always-on VM / paid host** | varies | yes | yes | Right choice for real use. Same Dockerfile. |
+---
 
 
 <details>
