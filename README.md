@@ -311,11 +311,13 @@ Interactive docs at `/docs` while the server runs. All paths are under `/api`.
 | Briefs generated (one per company) | 3 | _fill_ |
 | Context-change test | 1 | _fill_ |
 
-Screenshots and sample briefs live in `docs/evidence/` and `docs/sample_reports/`.
 
 ---
 
 ## 🚀 Deployment
+
+# ⚡ Live Deployed link: 
+https://signal-stack-t3u6.onrender.com
 
 The app is one container (API + UI) with a SQLite file and an in-process scheduler. That makes **where it runs** matter:
 
