@@ -333,18 +333,6 @@ docker run -p 10000:10000 --env-file .env -v signal-data:/data -e DB_PATH=/data/
 
 ---
 
-## 🧭 Design Decisions
-
-- **Evidence-first.** The brief's category sections and appendix come from database rows; the LLM can only reference item IDs that exist.
-- **Fact and interpretation are separate fields** in storage and in the UI.
-- **Scores are computed in code** from stored components; the LLM supplies ratings, not the final rank. Reliability, evidence strength and relevance are never merged into one "confidence".
-- **Public feeds over scraping.** Google News and Reddit RSS give real, linkable evidence without bypassing anything; pages are only fetched when `robots.txt` allows.
-- **Background jobs with progress** so long runs never freeze the UI.
-- **SQLite + in-process scheduler** keep the project free and runnable with two commands; the cost is the hosting caveat above.
-- **Provider-agnostic LLM client** so the free tier can change without code changes.
-
----
-
 ## 🔭 Known Limitations 
 
 **Limitations**
